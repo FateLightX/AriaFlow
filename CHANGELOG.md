@@ -4,6 +4,10 @@
 
 - Added a General setting to hide the status bar at the bottom of the main window.
 
+## 0.4.29 - 2026-12-16
+
+- Updated bundled `aria2-next` sidecars to 3.1.5 (arm64 and x86_64).
+
 ## 0.4.28 - 2026-12-07
 
 - Updated bundled `aria2-next` sidecars to 3.1.4 (arm64 and x86_64).
