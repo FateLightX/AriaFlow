@@ -14,7 +14,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  update:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      version: ${{ steps.update.outputs.version }}
+      engine_version: ${{ steps.update.outputs.engine_version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Check aria2-next upstream and apply update
+        id: update
+        run: scripts/update_sidecar.sh
+      - name: No upstream update
+        if: steps.update.outputs.updated == 'false'
+        run: echo "aria2-next 已是最新（${{ steps.update.outputs.engine_version }}），无需更新"
+
+  release:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
     runs-on: macos-26
     env:
       HOME: ${{ github.workspace }}/.build/home
@@ -28,14 +47,9 @@ jobs:
       - name: Check aria2-next upstream and apply update
         id: update
         run: scripts/update_sidecar.sh
-      - name: No upstream update
-        if: steps.update.outputs.updated == 'false'
-        run: echo "aria2-next 已是最新（${{ steps.update.outputs.engine_version }}），无需更新"
       - name: Verify release gate
-        if: steps.update.outputs.updated == 'true'
         run: scripts/verify_release.sh
       - name: Commit, tag and push
-        if: steps.update.outputs.updated == 'true'
         env:
           VERSION: ${{ steps.update.outputs.version }}
           ENGINE: ${{ steps.update.outputs.engine_version }}
