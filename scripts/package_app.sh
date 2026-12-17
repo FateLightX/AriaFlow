@@ -120,8 +120,8 @@ if [[ -d "$APP_DIR/Contents/Resources/Resources" ]]; then
 fi
 
 case "$ARCH" in
-    arm64) rm -f "$APP_DIR/Contents/Resources/motrix-next-engine-x86_64-apple-darwin" ;;
-    x86_64) rm -f "$APP_DIR/Contents/Resources/motrix-next-engine-aarch64-apple-darwin" ;;
+    arm64) rm -f "$APP_DIR/Contents/Resources/aria2-next-x86_64-apple-darwin" ;;
+    x86_64) rm -f "$APP_DIR/Contents/Resources/aria2-next-aarch64-apple-darwin" ;;
 esac
 
 mkdir -p "$APP_DIR/Contents/Resources/ThirdParty/aria2-next"
@@ -129,8 +129,8 @@ cp "$ROOT_DIR/THIRD_PARTY_NOTICES.md" "$APP_DIR/Contents/Resources/THIRD_PARTY_N
 cp "$ROOT_DIR/third_party/aria2-next/COPYING" "$APP_DIR/Contents/Resources/ThirdParty/aria2-next/COPYING"
 
 for engine in \
-    motrix-next-engine-aarch64-apple-darwin \
-    motrix-next-engine-x86_64-apple-darwin \
+    aria2-next-aarch64-apple-darwin \
+    aria2-next-x86_64-apple-darwin \
     aria2-next \
     aria2c
 do
@@ -140,8 +140,8 @@ do
 done
 
 if ! find "$APP_DIR/Contents/Resources" -maxdepth 1 \( \
-    -name "motrix-next-engine-aarch64-apple-darwin" -o \
-    -name "motrix-next-engine-x86_64-apple-darwin" -o \
+    -name "aria2-next-aarch64-apple-darwin" -o \
+    -name "aria2-next-x86_64-apple-darwin" -o \
     -name "aria2-next" -o \
     -name "aria2c" \
 \) -type f -perm -111 | grep -q .; then

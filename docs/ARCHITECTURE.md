@@ -71,8 +71,8 @@ Settings and history JSON writes are debounced (400ms) in `AppStore` and flushed
 
 Bundled executable names:
 
-- `motrix-next-engine-aarch64-apple-darwin`
-- `motrix-next-engine-x86_64-apple-darwin`
+- `aria2-next-aarch64-apple-darwin`
+- `aria2-next-x86_64-apple-darwin`
 
 System fallback paths are defined in `EngineManager.findSystemExecutable()`.
 

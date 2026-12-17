@@ -19,10 +19,10 @@ scripts/package_app.sh
 lipo -info "$APP_DIR/Contents/MacOS/AriaFlow"
 xcrun vtool -show-build "$APP_DIR/Contents/MacOS/AriaFlow" | grep -q "minos 14.0"
 file \
-    "$APP_DIR/Contents/Resources/motrix-next-engine-aarch64-apple-darwin" \
-    "$APP_DIR/Contents/Resources/motrix-next-engine-x86_64-apple-darwin"
-printf 'df0b332608e27d998bc0b4be3dbd1e41d62cd141d4a446d24ccd156e39e94bca  %s\n' "$APP_DIR/Contents/Resources/motrix-next-engine-aarch64-apple-darwin" | shasum -a 256 -c -
-printf '7a485afb828acdf2f5f71c01ece36438ca3ed9b9107e30ad279a4ce94171a4c4  %s\n' "$APP_DIR/Contents/Resources/motrix-next-engine-x86_64-apple-darwin" | shasum -a 256 -c -
+    "$APP_DIR/Contents/Resources/aria2-next-aarch64-apple-darwin" \
+    "$APP_DIR/Contents/Resources/aria2-next-x86_64-apple-darwin"
+printf 'df0b332608e27d998bc0b4be3dbd1e41d62cd141d4a446d24ccd156e39e94bca  %s\n' "$APP_DIR/Contents/Resources/aria2-next-aarch64-apple-darwin" | shasum -a 256 -c -
+printf '7a485afb828acdf2f5f71c01ece36438ca3ed9b9107e30ad279a4ce94171a4c4  %s\n' "$APP_DIR/Contents/Resources/aria2-next-x86_64-apple-darwin" | shasum -a 256 -c -
 plutil -lint "$APP_DIR/Contents/Info.plist"
 [[ "$(plutil -extract LSMinimumSystemVersion raw "$APP_DIR/Contents/Info.plist")" == "14.0" ]]
 codesign --verify --deep --strict --verbose=2 "$APP_DIR"

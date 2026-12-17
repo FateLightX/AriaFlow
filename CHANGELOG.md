@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a General setting to hide the status bar at the bottom of the main window.
+- Renamed bundled `aria2-next` sidecar resources to remove the legacy Motrix prefix.
 
 ## 0.4.29 - 2026-12-16
 

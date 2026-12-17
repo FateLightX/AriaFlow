@@ -6,8 +6,8 @@ AriaFlow ships `aria2-next 3.1.5` for arm64 and x86_64. Source URLs, licenses an
 
 | Architecture | Resource |
 | --- | --- |
-| arm64 | `Sources/AriaFlow/Resources/motrix-next-engine-aarch64-apple-darwin` |
-| x86_64 | `Sources/AriaFlow/Resources/motrix-next-engine-x86_64-apple-darwin` |
+| arm64 | `Sources/AriaFlow/Resources/aria2-next-aarch64-apple-darwin` |
+| x86_64 | `Sources/AriaFlow/Resources/aria2-next-x86_64-apple-darwin` |
 
 `EngineManager` selects the current architecture's bundled resource before checking system `aria2c` and `aria2-next` paths.
 

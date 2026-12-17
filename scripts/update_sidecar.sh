@@ -57,8 +57,8 @@ OLD_ARM_SHA="$(grep -E "aria2-next-$CURRENT_ENGINE-macos-arm64" THIRD_PARTY_NOTI
 OLD_X86_SHA="$(grep -E "aria2-next-$CURRENT_ENGINE-macos-x86_64" THIRD_PARTY_NOTICES.md | grep -oE '[0-9a-f]{64}' | head -1)"
 
 # 6) replace bundled binaries
-install -m 755 "$TMP/aria2-next-$LATEST_ENGINE-macos-arm64" "$RESOURCES_DIR/motrix-next-engine-aarch64-apple-darwin"
-install -m 755 "$TMP/aria2-next-$LATEST_ENGINE-macos-x86_64" "$RESOURCES_DIR/motrix-next-engine-x86_64-apple-darwin"
+install -m 755 "$TMP/aria2-next-$LATEST_ENGINE-macos-arm64" "$RESOURCES_DIR/aria2-next-aarch64-apple-darwin"
+install -m 755 "$TMP/aria2-next-$LATEST_ENGINE-macos-x86_64" "$RESOURCES_DIR/aria2-next-x86_64-apple-darwin"
 
 # 7) rewrite version references across docs, scripts and sources
 python3 - "$CURRENT_ENGINE" "$LATEST_ENGINE" "$CURRENT_APP" "$NEW_APP" "$CURRENT_BUILD" "$NEW_BUILD" \

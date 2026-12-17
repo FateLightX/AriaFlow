@@ -346,9 +346,9 @@ final class EngineManager {
 
     private static var bundledExecutableNames: [String] {
         #if arch(arm64)
-        ["motrix-next-engine-aarch64-apple-darwin", "aria2-next", "aria2c"]
+        ["aria2-next-aarch64-apple-darwin", "aria2-next", "aria2c"]
         #elseif arch(x86_64)
-        ["motrix-next-engine-x86_64-apple-darwin", "aria2-next", "aria2c"]
+        ["aria2-next-x86_64-apple-darwin", "aria2-next", "aria2c"]
         #else
         ["aria2-next", "aria2c"]
         #endif

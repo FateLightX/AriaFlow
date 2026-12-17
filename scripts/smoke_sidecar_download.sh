@@ -7,8 +7,8 @@ PYTHON_BIN="${PYTHON_BIN:-python3}"
 SECRET="ariaflow-smoke"
 
 case "$(uname -m)" in
-    arm64) ENGINE_NAME="motrix-next-engine-aarch64-apple-darwin" ;;
-    x86_64) ENGINE_NAME="motrix-next-engine-x86_64-apple-darwin" ;;
+    arm64) ENGINE_NAME="aria2-next-aarch64-apple-darwin" ;;
+    x86_64) ENGINE_NAME="aria2-next-x86_64-apple-darwin" ;;
     *)
         echo "unsupported smoke-test arch: $(uname -m)" >&2
         exit 1

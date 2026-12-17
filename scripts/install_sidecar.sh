@@ -50,8 +50,8 @@ if [[ "$TARGET_ARCH" == "auto" ]]; then
 fi
 
 case "$TARGET_ARCH" in
-    arm64) TARGET_NAME="motrix-next-engine-aarch64-apple-darwin" ;;
-    x86_64) TARGET_NAME="motrix-next-engine-x86_64-apple-darwin" ;;
+    arm64) TARGET_NAME="aria2-next-aarch64-apple-darwin" ;;
+    x86_64) TARGET_NAME="aria2-next-x86_64-apple-darwin" ;;
     *)
         echo "unsupported arch: $TARGET_ARCH" >&2
         exit 1
