@@ -212,6 +212,10 @@ enum EngineManagerError: Error, LocalizedError {
 
 final class EngineManager {
     private var process: Process?
+    private struct EngineExecutable {
+        let url: URL
+        let isBundled: Bool
+    }
 
     var isRunning: Bool {
         process?.isRunning == true
@@ -219,9 +223,10 @@ final class EngineManager {
 
     func startIfNeeded(settings: AppSettings, rpcSecret: String) throws {
         guard process?.isRunning != true else { return }
-        guard let executableURL = Self.findExecutable() else {
+        guard let executable = Self.findExecutable() else {
             throw EngineManagerError.executableNotFound
         }
+        let executableURL = executable.url
 
         LocalAppFiles.ensureDirectory()
         if !FileManager.default.fileExists(atPath: LocalAppFiles.sessionURL.path) {
@@ -246,9 +251,9 @@ final class EngineManager {
             "--log=\(LocalAppFiles.logURL.path)",
             "--log-level=info"
         ]
-        arguments.append(contentsOf: Self.certificateArguments())
+        arguments.append(contentsOf: Self.certificateArguments(usesNativeTrust: executable.isBundled))
 
-        if Self.isBundledExecutable(executableURL),
+        if executable.isBundled,
            let blocklistPath = try? PeerBlocklistFile.resolvedLocalPath(forURLString: settings.btPeerBlocklistURL) {
             arguments.append("--bt-peer-blocklist=\(blocklistPath)")
         }
@@ -261,7 +266,10 @@ final class EngineManager {
             arguments.append("--max-overall-upload-limit=\(uploadLimit)")
         }
 
-        let runtimeConfigURL = try Self.writeRuntimeConfig(rpcSecret: rpcSecret)
+        let runtimeConfigURL = try Self.writeRuntimeConfig(
+            rpcSecret: rpcSecret,
+            usesNativeTrust: executable.isBundled
+        )
         arguments.append("--conf-path=\(runtimeConfigURL.path)")
 
         process.arguments = arguments
@@ -293,7 +301,7 @@ final class EngineManager {
     }
 
 
-    private static func writeRuntimeConfig(rpcSecret: String) throws -> URL {
+    private static func writeRuntimeConfig(rpcSecret: String, usesNativeTrust: Bool) throws -> URL {
         LocalAppFiles.ensureDirectory()
         var contents = ""
         if let bundledConfigURL, let bundled = try? String(contentsOf: bundledConfigURL, encoding: .utf8) {
@@ -304,7 +312,7 @@ final class EngineManager {
         }
         contents += "\n# Generated runtime overrides\n"
         contents += "rpc-allow-origin-all=false\n"
-        for line in Self.certificateConfigLines() {
+        for line in Self.certificateConfigLines(usesNativeTrust: usesNativeTrust) {
             contents += line + "\n"
         }
         if !rpcSecret.isEmpty {
@@ -316,8 +324,14 @@ final class EngineManager {
         return url
     }
 
-    private static func findExecutable() -> URL? {
-        findBundledExecutable() ?? findSystemExecutable()
+    private static func findExecutable() -> EngineExecutable? {
+        if let bundled = findBundledExecutable() {
+            return EngineExecutable(url: bundled, isBundled: true)
+        }
+        if let system = findSystemExecutable() {
+            return EngineExecutable(url: system, isBundled: false)
+        }
+        return nil
     }
 
     private static func findBundledExecutable() -> URL? {
@@ -368,23 +382,29 @@ final class EngineManager {
         FileManager.default.isExecutableFile(atPath: url.path)
     }
 
-    private static func isBundledExecutable(_ url: URL) -> Bool {
-        guard let resourcePath = Bundle.main.resourceURL?.standardizedFileURL.path else { return false }
-        return url.standardizedFileURL.path.hasPrefix(resourcePath + "/")
-    }
-
-
-    /// Prefer system CA bundle so TLS verification works for HTTPS downloads.
-    /// Falls back to disabling verification only if no readable CA file exists.
-    private static func certificateArguments() -> [String] {
-        if let path = resolvedCACertificatePath() {
+    /// Bundled Aria2 Next verifies through macOS SecTrust. System aria2c lacks
+    /// that fallback, so it still needs an explicit CA bundle.
+    static func certificateArguments(
+        usesNativeTrust: Bool,
+        caCertificatePath: String? = resolvedCACertificatePath()
+    ) -> [String] {
+        if usesNativeTrust {
+            return ["--check-certificate=true"]
+        }
+        if let path = caCertificatePath {
             return ["--check-certificate=true", "--ca-certificate=\(path)"]
         }
         return ["--check-certificate=false"]
     }
 
-    private static func certificateConfigLines() -> [String] {
-        if let path = resolvedCACertificatePath() {
+    static func certificateConfigLines(
+        usesNativeTrust: Bool,
+        caCertificatePath: String? = resolvedCACertificatePath()
+    ) -> [String] {
+        if usesNativeTrust {
+            return ["check-certificate=true"]
+        }
+        if let path = caCertificatePath {
             return ["check-certificate=true", "ca-certificate=\(path)"]
         }
         return ["check-certificate=false"]
